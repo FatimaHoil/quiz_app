@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-
-import 'pages/onboarding.dart';
-import 'widgets/app_styles.dart';
+import 'package:quiz_app/admin/admin_home_screen.dart';
+import 'package:quiz_app/widgets/app_styles.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -17,10 +16,12 @@ class MyApp extends StatelessWidget {
       title: 'Quiz App',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: AppStyles.primaryColor),
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: AppStyles.primaryColor,
+        ),
         useMaterial3: true,
       ),
-      home: const OnboardingScreen(),
+      home: const AdminHomeScreen(),
     );
   }
 }

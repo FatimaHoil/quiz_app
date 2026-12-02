@@ -1,31 +1,69 @@
+
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
-class AppStyles {
-  static const Color primaryColor = Color(0xFF004B8D);
-  static const Color secondaryColor = Color(0xFF0077CC);
-  static const Color backgroundColor = Color(0xFFF5F7FA);
+class AppTheme {
+  static const Color primaryColor = Color(0xFF6C6EFF);
+  static const Color secondaryColor = Color(0xFF32CD32);
+  static const Color backgroundColor = Color(0xFFF8F9FC);
+  static const Color cardColor = Colors.white;
+  static const Color textPrimaryColor = Color(0xFF2D3748);
+  static const Color textSecondaryColor = Color(0xFF718096);
 
-  static TextStyle headlineStyle() {
-    return const TextStyle(
-      color: Colors.black87,
-      fontSize: 24.0,
-      fontWeight: FontWeight.bold,
-    );
-  }
-
-  static TextStyle subheadlineStyle() {
-    return const TextStyle(
-      color: Colors.black54,
-      fontSize: 16.0,
-      fontWeight: FontWeight.w500,
-    );
-  }
-
-  static TextStyle cardTitleStyle() {
-    return const TextStyle(
-      color: Colors.black87,
-      fontSize: 18.0,
-      fontWeight: FontWeight.w600,
+  static ThemeData get theme {
+    return ThemeData(
+      primaryColor: primaryColor,
+      scaffoldBackgroundColor: backgroundColor,
+      textTheme: GoogleFonts.poppinsTextTheme(),
+      appBarTheme: AppBarTheme(
+        backgroundColor: cardColor,
+        foregroundColor: textPrimaryColor,
+        elevation: 0,
+        centerTitle: true,
+        iconTheme: const IconThemeData(
+          color: textPrimaryColor,
+        ),
+      ),
+      cardTheme: CardThemeData(
+        color: cardColor,
+        elevation: 2,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+        ),
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: primaryColor,
+          foregroundColor: Colors.white,
+          padding: const EdgeInsets.symmetric(
+            horizontal: 24,
+            vertical: 12,
+          ),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(8),
+          ),
+        ),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: backgroundColor,
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide.none,
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide.none,
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide(color: primaryColor),
+        ),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 20,
+          vertical: 16,
+        ),
+      ),
     );
   }
 }
